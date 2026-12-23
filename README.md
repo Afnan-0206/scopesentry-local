@@ -118,7 +118,7 @@ flowchart TD
 
 ```powershell
 # 1. Clone the repository
-git clone https://github.com/your-username/scopesentry-local.git
+git clone https://github.com/Afnan-0206/scopesentry-local.git
 cd scopesentry-local
 
 # 2. Install dependencies across workspaces
