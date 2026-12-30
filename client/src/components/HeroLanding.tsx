@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { StoredProject } from '../types.js';
 import { ArrowRight, Plus, ShieldCheck } from 'lucide-react';
 
@@ -22,20 +22,6 @@ export const HeroLanding: React.FC<Props> = ({
   );
   const [requestText, setRequestText] = useState('');
   const [fileImportError, setFileImportError] = useState<string | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoLoaded, setVideoLoaded] = useState(false);
-
-  useEffect(() => {
-    // Explicitly enforce muted on DOM element to pass Chrome autoplay policy
-    if (videoRef.current) {
-      videoRef.current.defaultMuted = true;
-      videoRef.current.muted = true;
-      videoRef.current.play().catch(() => {
-        // Autoplay prevented by browser: static fallback image remains visible
-      });
-    }
-  }, []);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const text = requestText.trim();
@@ -73,12 +59,10 @@ export const HeroLanding: React.FC<Props> = ({
     reader.readAsText(file);
   };
 
-  const videoUrl =
-    'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260831_232706_43757be4-2250-4f09-8cd7-23aebbf147ad.mp4';
   const localPosterUrl = '/hero-bg.webp';
 
   return (
-    <section className="relative w-full min-h-[calc(100vh-80px)] flex flex-col justify-center items-center px-4 sm:px-6 py-12 select-none overflow-hidden">
+    <section className="relative w-full min-h-[calc(100vh-80px)] flex flex-col justify-center items-center px-4 sm:px-6 py-12 overflow-hidden">
       {/* Dedicated Hero Background: Instant static webp image + smooth autoplay video */}
       <div className="hero__bg animate-bg-fade" aria-hidden="true">
         {/* Instant static fallback - guaranteed to render immediately */}
@@ -88,25 +72,6 @@ export const HeroLanding: React.FC<Props> = ({
           aria-hidden="true"
           className="w-full h-full object-fill pointer-events-none"
         />
-        {/* Looping video that layers over the static image */}
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={localPosterUrl}
-          onCanPlay={() => setVideoLoaded(true)}
-          onLoadedData={() => setVideoLoaded(true)}
-          onPlaying={() => setVideoLoaded(true)}
-          className={`w-full h-full object-fill pointer-events-none transition-opacity duration-1000 ${
-            videoLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          <source src="/hero-bg.mp4" type="video/mp4" />
-          <source src={videoUrl} type="video/mp4" />
-        </video>
       </div>
 
       {/* Hero Content - Placed directly above video with dark typography */}
@@ -114,8 +79,8 @@ export const HeroLanding: React.FC<Props> = ({
         {/* Eyebrow Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/70 backdrop-blur-md border border-black/8 text-[11px] font-medium text-[#111111] shadow-sm animate-rise delay-75">
           <span className="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>
-          <span className="tracking-wide uppercase font-semibold">LOCAL-FIRST AI</span>
-          <span className="text-[#5c5c5c] font-normal">• Private by design</span>
+          <span className="tracking-wide uppercase font-semibold">AGREEMENT REVIEW</span>
+          <span className="text-[#5c5c5c] font-normal">• Local mode available</span>
         </div>
 
         {/* Large Central Headline */}
@@ -127,7 +92,7 @@ export const HeroLanding: React.FC<Props> = ({
 
         {/* Supporting Description */}
         <p className="text-[#333333] text-sm sm:text-base font-normal max-w-[620px] mx-auto leading-relaxed animate-rise delay-200">
-          Compare new client requests against your original agreement. Get evidence-backed assessments and professional replies, powered by AI running locally on your machine.
+          Compare new client requests with a reviewed agreement, inspect the supporting evidence, and draft a reply. Use local Ollama mode for on-device inference; use synthetic agreements in demo or hosted mode.
         </p>
 
         {/* Frosted-Glass Quick-Action Prompt Panel */}
@@ -175,11 +140,11 @@ export const HeroLanding: React.FC<Props> = ({
             />
 
             {fileImportError && (
-              <p className="text-[11px] text-rose-600 pt-1">{fileImportError}</p>
+              <p className="text-xs text-rose-700 pt-1" role="alert">{fileImportError}</p>
             )}
 
             {/* Panel Actions Bottom Row */}
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
               <div className="flex items-center gap-2">
                 {/* Circular plus icon for importing .txt/.md */}
                 <label
@@ -191,26 +156,28 @@ export const HeroLanding: React.FC<Props> = ({
                     type="file"
                     accept=".txt,.md"
                     onChange={handleFileUpload}
-                    className="hidden"
+                    className="sr-only"
+                    aria-label="Import a plain text message"
                   />
                 </label>
                 <span className="text-[11px] text-[#5c5c5c] hidden sm:inline">Import text</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[#5c5c5c]">
+                <span className="hidden sm:inline-flex items-center gap-1 text-xs text-[#5c5c5c]">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-                  <span>100% Local Inference</span>
+                  <span>Check your processing mode</span>
                 </span>
 
                 {/* Dark square arrow submit button matching reference */}
                 <button
                   type="submit"
-                  className="w-9 h-9 rounded-[9px] bg-[#141414] hover:bg-black text-white flex items-center justify-center hover:-translate-y-0.5 active:translate-y-0 transition shadow-sm"
+                  className="min-h-11 px-4 gap-2 rounded-md bg-[#141414] hover:bg-black text-white flex items-center justify-center transition shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3"
                   title="Run Scope Comparison"
                   aria-label="Submit client request"
                 >
-                  <ArrowRight className="w-4 h-4" />
+                  <span>{projects.length ? "Compare request" : "Add agreement"}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
