@@ -2,14 +2,26 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-scopesentry.pages.dev-emerald?style=flat&logo=cloudflare)](https://scopesentry.pages.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
-[![Local First](https://img.shields.io/badge/Privacy-100%25%20Local%20Loopback-blue.svg)](#privacy-guarantee)
-[![Inference](https://img.shields.io/badge/Inference-Ollama%20(Qwen2.5)-purple.svg)](#ai-architecture)
-[![Hacktoberfest](https://img.shields.io/badge/Hacktoberfest%202026-DEV%20Open--Source%20AI%20Challenge-orange.svg)](#hacktoberfest-2026-submission-details)
+[![Local First](https://img.shields.io/badge/Privacy-Local%20Mode-blue.svg)](#11-privacy--security-disclosures)
+[![Inference](https://img.shields.io/badge/Inference-Ollama%20(Qwen2.5)-purple.svg)](#3-architecture)
+[![Hacktoberfest](https://img.shields.io/badge/Hacktoberfest%202026-DEV%20Open--Source%20AI%20Challenge-orange.svg)](#12-hacktoberfest-2026-submission-details)
 
 > 🌐 **Live Deployment**: [https://scopesentry.pages.dev/](https://scopesentry.pages.dev/)  
 > **A local-first AI assistant that compares client requests against an agreed project scope, identifies potential scope changes, cites the original agreement verbatim, and drafts professional responses without requiring a paid AI API.**
 
 ---
+
+## Start here
+
+ScopeSentry Local helps freelancers review whether a new client request fits agreed work. It is a decision-support tool, not a binding contract interpretation.
+
+1. Create a project with the original agreement; review the extracted scope and source quotes.
+2. Compare the new request against the reviewed scope, inspect the evidence and mark ambiguities.
+3. Review the drafted reply before sending it yourself; export an assessment for your records when appropriate.
+
+**Modes matter.** The local Ollama configuration runs inference on your own machine. The browser demo uses deterministic examples/heuristics, and the hosted API is also an approximation rather than verified local-model inference. Use the [public demo](https://scopesentry.pages.dev/) with synthetic agreements. Do not submit confidential contracts to a hosted or custom endpoint unless you have authorized that data flow. Browser local storage is unencrypted.
+
+To run locally: `npm install`, then run `npm run dev:server` and `npm run dev:client` in separate terminals with a local Ollama model installed. Checks: `npm test`, `npm run typecheck`, `npm run build`. [Client](client/) · [server](server/) · [shared schemas](shared/) · [deployment guide](CLOUDFLARE_DEPLOYMENT.md).
 
 ## 1. The Problem: Freelancer Scope Creep
 
@@ -22,13 +34,13 @@ Freelancers often face a difficult dilemma:
 1. **Uncertainty**: Was this reasonably implied by an agreed deliverable, or is it a material expansion?
 2. **Confrontation Fear**: Quoting scope changes can feel awkward or argumentative.
 3. **Evidence Hunting**: Finding the exact clause or exclusion in a 10-page Statement of Work takes time.
-4. **Privacy Risks**: Pasting confidential client contracts into proprietary cloud LLM APIs (OpenAI, Anthropic, Gemini) violates non-disclosure agreements (NDAs) and exposes private business terms.
+4. **Privacy Risks**: Sending confidential client contracts to a hosted service may expose private business terms or breach an applicable confidentiality agreement; review the terms and permissions before transmitting documents.
 
 ---
 
 ## 2. The Solution: ScopeSentry Local
 
-ScopeSentry Local stores the freelancer's original agreement strictly on their local machine. When a client request arrives:
+ScopeSentry Local stores the original agreement in browser-local storage; in local mode the local model processes it. A hosted or configured remote backend receives submitted text. When a client request arrives:
 1. **Structured Scope Extraction**: Extracts agreed deliverables, explicit exclusions, revision policies, and constraints.
 2. **Deterministic Evidence Verification**: Every citation presented as evidence is validated verbatim against the original source text using backend substring and safe normalization algorithms. Hallucinated quotes are immediately flagged and excluded.
 3. **Conservative Classification**: Categorizes requests into exactly one of three decision-support statuses:
@@ -36,7 +48,7 @@ ScopeSentry Local stores the freelancer's original agreement strictly on their l
    - `POTENTIAL SCOPE CHANGE`: Adds a new deliverable, materially expands scope, or contradicts an explicit exclusion.
    - `NEEDS CLARIFICATION`: Undefined terms, ambiguous clauses, or contradictory terms.
 4. **Professional Reply Drafting**: Generates a polite, non-confrontational draft. **Crucially, ScopeSentry never hallucinates prices, hourly rates, or deadlines**—these are only included when explicitly entered by the freelancer.
-5. **100% Local Inference**: Runs entirely on your machine via [Ollama](https://ollama.com/) (using the open-weight `qwen2.5:7b` model). Zero API keys, zero cloud transmission, zero monthly subscription costs.
+5. **Local inference option**: When configured to run with local [Ollama](https://ollama.com/) and its installed model, AI inference runs without a hosted model API.
 
 ---
 
@@ -199,17 +211,17 @@ ScopeSentry is live on Cloudflare Pages: **[https://scopesentry.pages.dev/](http
 - **Automatic SPA Client Routing**: Handled via `_redirects` (`/* /index.html 200`).
 - **Cloudflare Edge Functions**: Built-in API handlers in `functions/api/[[route]].ts`.
 - **Edge Asset Caching**: Optimized headers for heavy video and visual media in `_headers`.
-- **Wrangler Integration**: `npm run deploy:pages` and `wrangler.json`.
+- **Wrangler Integration**: `npm run deploy:pages` and `wrangler.toml`.
 - **Cloudflare Tunnel Support**: Connect the Cloudflare-hosted frontend to your local GPU's Ollama instance securely with zero port forwarding.
 
-See the complete step-by-step instructions in [CLOUDFLARE_DEPLOYMENT.md](file:///c:/Users/hp/Desktop/Projects/SCOPESENTRY/CLOUDFLARE_DEPLOYMENT.md).
+See the complete step-by-step instructions in [CLOUDFLARE_DEPLOYMENT.md](CLOUDFLARE_DEPLOYMENT.md).
 
 ---
 
 ## 11. Privacy & Security Disclosures
 
 - **Loopback Enforcement**: The backend server binds strictly to `127.0.0.1`. It does not listen on public network interfaces.
-- **No Remote Telemetry**: ScopeSentry does not phone home, log analytics, or transmit agreement text to remote endpoints.
+- **Processing boundaries:** The local backend is configured for local inference without third-party AI telemetry. The hosted demo/custom API sends submitted text to that endpoint; do not confuse it with local mode.
 - **Local Storage Limitations**: Browser `localStorage` is used for client-side project persistence. Local storage is unencrypted; do not use on shared, unauthenticated, or untrusted machines.
 - **Legal Disclaimer**: ScopeSentry Local is an assistive workflow tool for freelancers. It provides technical decision-support and does **not** constitute formal legal advice, contract formation, or binding dispute resolution.
 
