@@ -126,7 +126,7 @@ export const SettingsPage: React.FC<Props> = ({
               <span>Inference Execution Mode</span>
             </h2>
             <p className="text-xs text-[#5c5c5c] mt-0.5">
-              Choose between live local Ollama inference or deterministic prerecorded demo fixtures.
+              Use the configured backend or offline demo fixtures. Comparisons use deterministic evidence rules; local agreement extraction can use Ollama.
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export const SettingsPage: React.FC<Props> = ({
                   : 'text-[#5c5c5c] hover:text-[#111111]'
               }`}
             >
-              Live Ollama
+              Backend mode
             </button>
             <button
               onClick={() => onToggleDemoMode(true)}
@@ -218,6 +218,13 @@ export const SettingsPage: React.FC<Props> = ({
         </form>
       </div>
 
+      {health?.processingMode === 'hosted-deterministic' && (
+        <section className="p-6 rounded-[20px] bg-amber-50 border border-amber-200 text-amber-900">
+          <h2 className="font-semibold text-sm">Hosted deterministic rules</h2>
+          <p className="mt-1 text-xs">This endpoint processes submitted text remotely and does not run Ollama. A confirmation is required before agreement or assessment content is transmitted.</p>
+        </section>
+      )}
+      {health?.processingMode !== 'hosted-deterministic' && <>
       {/* Local Ollama Status Card */}
       <div className="p-6 rounded-[20px] bg-[#fafbf9] border border-black/8 shadow-sm space-y-4">
         <div className="flex items-center justify-between">
@@ -328,7 +335,8 @@ export const SettingsPage: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* Privacy Guarantee & Storage Cleanup */}
+      </>}
+      {/* Privacy & Storage Cleanup */}
       <div className="p-6 rounded-[20px] bg-[#fafbf9] border border-black/8 shadow-sm space-y-4">
         <h2 className="text-sm font-semibold text-[#111111] flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-700" />
@@ -337,10 +345,10 @@ export const SettingsPage: React.FC<Props> = ({
 
         <div className="space-y-2 text-xs text-[#5c5c5c] leading-relaxed">
           <p>
-            • <strong>Loopback Privacy:</strong> The backend binds strictly to <code>127.0.0.1</code>. No agreement text or client requests are transmitted to cloud AI vendors or analytics services.
+            • <strong>Loopback Privacy:</strong> Local backend and Ollama on the same machine can process agreements without sending them to a hosted AI vendor. Hosted and custom endpoints receive submitted content after confirmation.
           </p>
           <p>
-            • <strong>Storage Notice:</strong> Project history is stored in browser <code>localStorage</code> for offline convenience.
+            • <strong>Storage Notice:</strong> Project history is stored in browser <code>localStorage</code> for offline convenience; this storage is unencrypted.
           </p>
         </div>
 

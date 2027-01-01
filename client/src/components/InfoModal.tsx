@@ -43,7 +43,7 @@ export const InfoModal: React.FC<Props> = ({ type, onClose }) => {
             {type === 'about' && <Info className="w-5 h-5 text-[#111111]" />}
             <h2 className="text-base font-semibold text-[#111111]">
               {type === 'how-it-works' && 'How ScopeSentry Works'}
-              {type === 'privacy' && 'Local-First Privacy Guarantee'}
+              {type === 'privacy' && 'Processing Modes & Privacy'}
               {type === 'about' && 'About ScopeSentry Local'}
             </h2>
           </div>
@@ -66,7 +66,7 @@ export const InfoModal: React.FC<Props> = ({ type, onClose }) => {
                 <strong>2. Check Client Requests:</strong> When a client sends a message or asks for extra features, paste their text. The engine compares it against the saved agreement.
               </p>
               <p>
-                <strong>3. Verified Citations & Safe Replies:</strong> ScopeSentry tests every citation verbatim against the original text. Hallucinations are rejected. You get an editable draft that <em>never</em> invents prices or deadlines.
+                <strong>3. Verified Citations & Safe Replies:</strong> ScopeSentry tests every citation verbatim against the original text. Quotes must match the source, but a matching quote does not prove that the decision is correct. You get an editable draft that <em>never</em> invents prices or deadlines.
               </p>
             </>
           )}
@@ -74,10 +74,10 @@ export const InfoModal: React.FC<Props> = ({ type, onClose }) => {
           {type === 'privacy' && (
             <>
               <p>
-                <strong>Strict Loopback:</strong> Your agreement contents and client messages never leave your computer. The backend binds strictly to <code>127.0.0.1</code> and connects directly to your local Ollama daemon.
+                <strong>Strict Loopback:</strong> With a local backend and Ollama configured on <code>127.0.0.1</code>, processing can stay on your computer.
               </p>
               <p>
-                <strong>Zero Cloud LLM APIs:</strong> No data is sent to OpenAI, Anthropic, Google Gemini, or hidden hosted APIs.
+                <strong>Hosted or custom backend:</strong> Text is sent to the selected endpoint for processing only after you confirm. Hosted rules do not run Ollama. Use synthetic material when testing hosted services.
               </p>
               <p>
                 <strong>Local Storage Notice:</strong> Projects are saved in browser <code>localStorage</code> for offline convenience. Because browser storage is unencrypted, avoid using it on shared public computers.

@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
       <div className="max-w-[1120px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-[#333333]">
           <Lock className="w-3.5 h-3.5 text-[#111111]" />
-          <span>Strict loopback processing (127.0.0.1) • Zero third-party cloud AI APIs • Data stays on your device</span>
+          <span>Local Ollama and hosted rules are separate processing modes • Review the active endpoint before sharing agreements</span>
         </div>
 
         <div className="flex items-center gap-4 text-center md:text-right">
