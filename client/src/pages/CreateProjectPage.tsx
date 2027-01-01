@@ -43,7 +43,7 @@ export const CreateProjectPage: React.FC<Props> = ({
 
   const charCount = originalAgreementText.length;
   const isOverLimit = charCount > MAX_AGREEMENT_CHARS;
-  const isOllamaRunning = isDemoMode || Boolean(health?.ollama?.isRunning);
+  const isOllamaRunning = isDemoMode || health?.processingMode === 'hosted-deterministic' || Boolean(health?.ollama?.isRunning);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -277,8 +277,8 @@ Revision & Change Policy:
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
           <div>
             <label className="block text-xs font-medium text-[#111111] mb-1.5 flex items-center justify-between">
-              <span>Inference Model</span>
-              <span className="text-[11px] text-[#5c5c5c] font-normal">Local Ollama</span>
+              <span>Extraction processor</span>
+              <span className="text-[11px] text-[#5c5c5c] font-normal">{health?.processingMode === 'hosted-deterministic' ? 'Hosted rules' : 'Local Ollama'}</span>
             </label>
             <select
               value={selectedModel}
@@ -362,7 +362,7 @@ Revision & Change Policy:
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
                 <span>
-                  {isDemoMode ? 'Analyzing Demo Scope...' : `Analyzing Scope with ${selectedModel}...`}
+                  {isDemoMode ? 'Preparing Demo Scope...' : health?.processingMode === 'hosted-deterministic' ? 'Extracting clauses with hosted rules…' : `Analyzing Scope with ${selectedModel}...`}
                 </span>
               </>
             ) : (

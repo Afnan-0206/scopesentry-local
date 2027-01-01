@@ -99,7 +99,7 @@ export const SettingsPage: React.FC<Props> = ({
           System & Local AI Settings
         </h1>
         <p className="text-xs text-[#5c5c5c] mt-0.5">
-          Monitor your local inference engine, model configurations, and device privacy boundaries.
+          Monitor your current processor, model configuration, and device privacy boundaries.
         </p>
       </div>
 
@@ -223,7 +223,7 @@ export const SettingsPage: React.FC<Props> = ({
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-[#111111] flex items-center gap-2">
             <Server className="w-4 h-4 text-[#111111]" />
-            <span>Local Ollama Server Status</span>
+            <span>{health?.processingMode === 'hosted-deterministic' ? 'Hosted rules (not local inference)' : 'Local Ollama Server Status'}</span>
           </h2>
 
           <button

@@ -21,6 +21,9 @@ export const LocalStatusBadge: React.FC<Props> = ({ health, isDemoMode, onOpenSe
     );
   }
 
+  if (health?.processingMode === 'hosted-deterministic') {
+    return <button onClick={onOpenSettings} className="px-3 py-1 text-xs rounded-full border border-amber-200 bg-amber-50 text-amber-900">Hosted rules · no local inference</button>;
+  }
   const isOllamaRunning = health?.ollama?.isRunning;
   const modelName = health?.ollama?.configuredModel || 'qwen2.5:7b';
 

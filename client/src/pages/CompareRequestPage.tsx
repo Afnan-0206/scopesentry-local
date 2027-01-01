@@ -32,16 +32,13 @@ export const CompareRequestPage: React.FC<Props> = ({
   onBack,
 }) => {
   const [clientRequestText, setClientRequestText] = useState('');
-  const [selectedModel, setSelectedModel] = useState<string>(
-    health?.ollama?.configuredModel || 'qwen2.5:7b'
-  );
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showScopeDrawer, setShowScopeDrawer] = useState(false);
 
   const charCount = clientRequestText.length;
   const isOverLimit = charCount > MAX_REQUEST_CHARS;
-  const isOllamaRunning = isDemoMode || Boolean(health?.ollama?.isRunning);
+  const isOllamaRunning = isDemoMode || Boolean(health);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,7 +62,6 @@ export const CompareRequestPage: React.FC<Props> = ({
           originalAgreementText: project.originalAgreementText,
           approvedScope: project.approvedScope,
           newClientRequest: clientRequestText.trim(),
-          model: selectedModel,
         },
         isDemoMode
       );
@@ -140,7 +136,7 @@ export const CompareRequestPage: React.FC<Props> = ({
       {!isOllamaRunning && (
         <div className="p-3.5 rounded-[12px] bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0 text-amber-700" />
-          <span>Ollama is offline. Switch to Demo Fixtures in Settings to test without live inference.</span>
+          <span>Backend is unavailable. Switch to Demo Fixtures in Settings to try the comparison offline.</span>
         </div>
       )}
 
@@ -224,25 +220,7 @@ export const CompareRequestPage: React.FC<Props> = ({
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-[11px] text-[#5c5c5c]">Model:</span>
-            <select
-              value={selectedModel}
-              onChange={(e) => setSelectedModel(e.target.value)}
-              className="bg-white border border-black/10 rounded-[7px] px-2 py-1 text-[11px] text-[#111111] focus:outline-none focus:border-black"
-            >
-              {health?.ollama?.availableModels?.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              )) || (
-                <>
-                  <option value="qwen2.5:7b">qwen2.5:7b</option>
-                  <option value="qwen2.5:0.5b">qwen2.5:0.5b (Fast)</option>
-                </>
-              )}
-            </select>
-          </div>
+          <p className="text-xs text-[#5c5c5c]">Deterministic comparison of verified clauses. No model inference.</p>
         </div>
 
         {errorMessage && (
@@ -262,7 +240,7 @@ export const CompareRequestPage: React.FC<Props> = ({
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
                 <span>
-                  {isDemoMode ? 'Analyzing Demo Scope...' : `Comparing with ${selectedModel}...`}
+                  {isDemoMode ? 'Analyzing Demo Scope...' : 'Checking verified scope clauses…'}
                 </span>
               </>
             ) : (
