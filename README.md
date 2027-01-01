@@ -19,6 +19,8 @@ ScopeSentry Local helps freelancers review whether a new client request fits agr
 2. Compare the new request against the reviewed scope, inspect the evidence and mark ambiguities.
 3. Review the drafted reply before sending it yourself; export an assessment for your records when appropriate.
 
+**Decision contract:** Comparison and replies use a single deterministic evidence check across local, hosted, and demo modes. Local agreement extraction can use Ollama; hosted extraction is rules-based. The comparison declines to decide without sufficiently relevant verified quotes, and conflicts require clarification. Matching quotes and terms are not semantic proof or legal advice. Remote requests prompt for consent before transmitting agreement or assessment content.
+
 **Modes matter.** The local Ollama configuration runs inference on your own machine. The browser demo uses deterministic examples/heuristics, and the hosted API is also an approximation rather than verified local-model inference. Use the [public demo](https://scopesentry.pages.dev/) with synthetic agreements. Do not submit confidential contracts to a hosted or custom endpoint unless you have authorized that data flow. Browser local storage is unencrypted.
 
 To run locally: `npm install`, then run `npm run dev:server` and `npm run dev:client` in separate terminals with a local Ollama model installed. Checks: `npm test`, `npm run typecheck`, `npm run build`. [Client](client/) · [server](server/) · [shared schemas](shared/) · [deployment guide](CLOUDFLARE_DEPLOYMENT.md).
